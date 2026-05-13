@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AUXOM - Men's Fashion Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#050505;--white:#fff;--off:#f6f4ef;--line:#dedbd2;--muted:#6d6a62;--yellow:#f5c51b;--cream:#efe4d2;--shadow:0 20px 50px rgba(0,0,0,.14);--ease-smooth:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--white);color:var(--black);font-family:Inter,Arial,sans-serif;overflow-x:hidden}a{text-decoration:none;color:inherit}img{display:block;width:100%;height:100%;object-fit:cover}button,input{font:inherit}
+body.ready .hero-copy > *{opacity:1;transform:none}body.ready .hero-copy > *:nth-child(1){transition-delay:.08s}body.ready .hero-copy > *:nth-child(2){transition-delay:.16s}body.ready .hero-copy > *:nth-child(3){transition-delay:.24s}body.ready .hero-copy > *:nth-child(4){transition-delay:.32s}
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .82s var(--ease-smooth),transform .82s var(--ease-smooth);transition-delay:var(--delay,0s);will-change:transform,opacity}.is-visible{opacity:1;transform:none}
+[data-reveal="left"]{transform:translateX(-34px)}[data-reveal="right"]{transform:translateX(34px)}[data-reveal="zoom"]{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){body.ready .hero-copy > *,[data-reveal]{opacity:1!important;transform:none!important;transition:none!important}.slide,.slide-img img,.collection img,.product,.btn{transition:none!important}}
+.topbar{height:32px;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.header{height:86px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 clamp(20px,4vw,64px);border-bottom:1px solid var(--line);background:rgba(255,255,255,.9);backdrop-filter:blur(18px);position:sticky;top:0;z-index:100;transition:height .38s var(--ease-smooth),background-color .38s var(--ease-smooth),box-shadow .38s var(--ease-smooth),backdrop-filter .38s var(--ease-smooth)}.header.scrolled{height:76px;background:rgba(255,255,255,.96);box-shadow:0 8px 24px rgba(0,0,0,.06);backdrop-filter:blur(22px)}
+.nav,.actions{display:flex;align-items:center;gap:30px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.nav a,.actions span{transition:transform .28s var(--ease-smooth),opacity .28s var(--ease-smooth)}.nav a{position:relative;padding:4px 0}.nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:2px;background:#000;transform:scaleX(0);transform-origin:right center;transition:transform .3s var(--ease-smooth)}.nav a:hover::after{transform:scaleX(1);transform-origin:left center}.nav a:hover,.actions span:hover{transform:translateY(-2px);opacity:.72}.actions{justify-content:flex-end;gap:20px;font-size:18px}.logo{font-size:48px;letter-spacing:.16em;font-weight:900;line-height:1}.cart{position:relative}.cart::after{content:'0';position:absolute;right:-10px;top:-9px;background:#000;color:#fff;width:16px;height:16px;border-radius:50%;font-size:10px;display:grid;place-items:center}
+.hero{position:relative;height:calc(100vh - 118px);min-height:640px;overflow:hidden;background:#111}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .95s var(--ease-smooth);display:grid;grid-template-columns:46% 54%;align-items:stretch;background:#111}.slide.active{opacity:1;z-index:2}
+.slide-img{position:relative;overflow:hidden}.slide-img img{object-position:center center;transform:scale(1.02);transition:transform 6s var(--ease-smooth)}.slide:nth-child(2) .slide-img img{object-position:84% center}.slide.active .slide-img img{transform:scale(1.08)}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.34) 38%,rgba(0,0,0,.06) 72%);z-index:1;pointer-events:none}
+.hero-copy{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:center;padding-left:clamp(34px,7vw,110px);padding-right:20px;color:#fff;max-width:720px}
+.hero-copy > *{opacity:0;transform:translateY(22px);transition:opacity .72s var(--ease-smooth),transform .72s var(--ease-smooth)}
+.kicker{font-size:clamp(13px,1.2vw,18px);font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--yellow);margin-bottom:16px}
+.hero h1{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(86px,9.6vw,172px);line-height:.82;margin:0 0 22px;letter-spacing:-.03em;text-transform:uppercase;text-shadow:0 10px 30px rgba(0,0,0,.18)}
+.hero p{font-size:clamp(16px,1.6vw,24px);line-height:1.5;margin:0 0 34px;font-weight:700;max-width:520px;color:rgba(255,255,255,.9)}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:max-content;min-height:52px;padding:0 34px;background:#000;color:#fff;border:2px solid #000;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .28s var(--ease-smooth),box-shadow .28s var(--ease-smooth),background-color .28s var(--ease-smooth),border-color .28s var(--ease-smooth)}.btn.yellow{background:var(--yellow);border-color:var(--yellow);color:#000}.btn.white{background:#fff;border-color:#fff;color:#000}.btn:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.btn:active{transform:translateY(-1px)}
+.hero-controls{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:8;display:flex;justify-content:space-between;padding:0 clamp(16px,3vw,50px);pointer-events:none}.arrow{pointer-events:auto;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.18);color:#fff;font-size:35px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);transition:transform .26s var(--ease-smooth),background-color .26s var(--ease-smooth),border-color .26s var(--ease-smooth),box-shadow .26s var(--ease-smooth)}.arrow:hover{transform:scale(1.05);background:rgba(0,0,0,.3);border-color:rgba(255,255,255,.8);box-shadow:0 12px 24px rgba(0,0,0,.18)}
+.hero-dots{position:absolute;left:clamp(34px,7vw,110px);bottom:38px;z-index:9;display:flex;gap:10px}.hero-dot{width:11px;height:11px;border-radius:30px;background:rgba(255,255,255,.55);border:0;cursor:pointer;transition:transform .26s var(--ease-smooth),width .26s var(--ease-smooth),background-color .26s var(--ease-smooth)}.hero-dot:hover{transform:scale(1.08)}.hero-dot.active{width:42px;background:#fff}
+.trust{max-width:1280px;margin:0 auto;padding:32px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.trust-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);padding:18px 20px;transition:transform .28s var(--ease-smooth),box-shadow .28s var(--ease-smooth),border-color .28s var(--ease-smooth)}.trust-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cbc5b7}.trust-ico{width:40px;height:40px;border:2px solid #000;border-radius:50%;display:grid;place-items:center;font-weight:900;transition:transform .28s var(--ease-smooth)}.trust-card:hover .trust-ico{transform:translateY(-2px)}.trust-card strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em}.trust-card span{font-size:12px;color:var(--muted);margin-top:4px;display:block}
+.section{max-width:1280px;margin:auto;padding:42px 24px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px;flex-wrap:wrap}.title{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(52px,6vw,86px);line-height:.92;margin:0;text-transform:uppercase;letter-spacing:-.02em}.section-head p{max-width:430px;color:var(--muted);font-weight:600;line-height:1.6;margin:0}
+.collections{display:grid;grid-template-columns:1.15fr .85fr .85fr;gap:18px}.collection{position:relative;min-height:480px;overflow:hidden;background:#ddd;transition:transform .32s var(--ease-smooth),box-shadow .32s var(--ease-smooth)}.collection.tall{min-height:600px}.collection::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.72) 100%);z-index:1;transition:background .34s var(--ease-smooth)}.collection img{transition:transform .7s var(--ease-smooth);object-position:center top}.collections .collection:nth-child(1) img{object-position:72% center}.collections .collection:nth-child(2) img{object-position:82% center}.collection:hover{transform:translateY(-6px);box-shadow:var(--shadow)}.collection:hover::after{background:linear-gradient(180deg,transparent 24%,rgba(0,0,0,.78) 100%)}.collection:hover img{transform:scale(1.06)}.collection-info{position:absolute;left:28px;right:28px;bottom:26px;z-index:2;color:#fff;transition:transform .32s var(--ease-smooth)}.collection:hover .collection-info{transform:translateY(-4px)}.collection-info h3{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(40px,4.6vw,76px);line-height:.85;margin:0 0 10px;text-transform:uppercase}.collection-info p{font-size:14px;font-weight:700;line-height:1.5;margin:0 0 18px;color:rgba(255,255,255,.88)}
+.banner{max-width:1280px;margin:34px auto 0;padding:0 24px}.banner-inner{display:grid;grid-template-columns:1fr 1fr;min-height:470px;background:#0b0b0b;overflow:hidden}.banner-copy{padding:clamp(34px,5vw,72px);display:flex;flex-direction:column;justify-content:center;color:#fff}.banner-copy h2{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(58px,7vw,112px);line-height:.82;margin:0 0 20px;text-transform:uppercase}.banner-copy p{font-size:17px;line-height:1.6;color:#ddd;max-width:480px;margin:0 0 28px}.banner-img{min-height:420px}.banner-img img{object-position:center center}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.product{border:1px solid var(--line);background:#fff;overflow:hidden;transition:transform .28s var(--ease-smooth),box-shadow .28s var(--ease-smooth),border-color .28s var(--ease-smooth)}.product:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#cbc5b7}.product-img{height:330px;background:#f5f4f1;position:relative;overflow:hidden}.product-img img{transition:transform .52s var(--ease-smooth)}.product:hover .product-img img{transform:scale(1.035)}.product-img.contain img{object-fit:contain;padding:24px}.products .product:nth-child(1) .product-img img,.products .product:nth-child(2) .product-img img,.products .product:nth-child(4) .product-img img,.products .product:nth-child(6) .product-img img{object-fit:cover;padding:0}.products .product:nth-child(1) .product-img img{object-position:74% 24%}.products .product:nth-child(2) .product-img img{object-position:52% 34%}.products .product:nth-child(4) .product-img img{object-position:56% 30%}.products .product:nth-child(6) .product-img img{object-position:68% 32%}.heart{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;z-index:2;box-shadow:0 8px 18px rgba(0,0,0,.08);transition:transform .26s var(--ease-smooth),box-shadow .26s var(--ease-smooth),color .26s var(--ease-smooth)}.heart:hover{transform:scale(1.08);box-shadow:0 14px 28px rgba(0,0,0,.14);color:#d21f3c}.product-body{padding:18px}.product h3{font-size:14px;margin:0 0 8px;font-weight:900;line-height:1.35}.meta{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:13px}.price{font-size:16px;font-weight:900}.row{display:flex;align-items:center;justify-content:space-between;gap:14px}.row a{transition:transform .26s var(--ease-smooth),opacity .26s var(--ease-smooth)}.product:hover .row a{transform:translateX(4px)}
+.lookbook{display:grid;grid-template-columns:1fr 1fr;gap:20px}.look{position:relative;min-height:430px;overflow:hidden;background:#111;transition:transform .32s var(--ease-smooth),box-shadow .32s var(--ease-smooth)}.look img{transition:transform .68s var(--ease-smooth)}.look:hover{transform:translateY(-6px);box-shadow:var(--shadow)}.look:hover img{transform:scale(1.05)}.look::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.08));z-index:1;transition:background .3s var(--ease-smooth)}.look:hover::after{background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.04))}.look-info{position:absolute;z-index:2;left:34px;bottom:34px;color:#fff;max-width:420px;transition:transform .3s var(--ease-smooth)}.look:hover .look-info{transform:translateY(-4px)}.look-info h3{font-family:'Bebas Neue',Impact,sans-serif;font-size:64px;line-height:.86;margin:0 0 12px}.look-info p{margin:0 0 22px;font-weight:700;color:#eee}
+.newsletter{max-width:1280px;margin:44px auto 80px;padding:0 24px}.news-box{background:#050505;color:#fff;min-height:250px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:clamp(34px,5vw,70px);position:relative;overflow:hidden}.news-box::before{content:'AUXOM';position:absolute;right:-30px;bottom:-70px;font-size:230px;font-weight:900;color:rgba(255,255,255,.04);letter-spacing:.05em}.news-box h2{position:relative;font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(58px,6vw,100px);line-height:.82;margin:0;text-transform:uppercase}.form{position:relative;display:flex;background:#fff;height:58px;max-width:480px;justify-self:end;width:100%;border:1px solid transparent;transition:border-color .26s var(--ease-smooth),box-shadow .26s var(--ease-smooth)}.form:focus-within{border-color:rgba(245,197,27,.65);box-shadow:0 0 0 4px rgba(245,197,27,.15)}.form input{flex:1;border:0;padding:0 20px;outline:0;font-size:14px}.form button{border:0;background:var(--yellow);color:#000;font-weight:900;text-transform:uppercase;padding:0 28px}
+.footer{background:#050505;color:#fff;padding:54px 24px 28px}.footer-inner{max-width:1280px;margin:auto;display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:42px}.footer-logo{font-size:48px;font-weight:900;letter-spacing:.16em;margin-bottom:16px}.footer p,.footer a{font-size:13px;line-height:1.8;color:#aaa}.footer a{display:block;margin-bottom:8px;transition:transform .26s var(--ease-smooth),color .26s var(--ease-smooth)}.footer a:hover{transform:translateX(4px);color:#fff}.footer h4{font-size:12px;text-transform:uppercase;letter-spacing:.16em;margin:0 0 14px}.copy{max-width:1280px;margin:34px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:#777;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.trust-card:nth-child(1),.products .product:nth-child(1),.collections .collection:nth-child(1){--delay:.02s}.trust-card:nth-child(2),.products .product:nth-child(2),.collections .collection:nth-child(2),.lookbook .look:nth-child(1){--delay:.08s}.trust-card:nth-child(3),.products .product:nth-child(3),.collections .collection:nth-child(3),.lookbook .look:nth-child(2){--delay:.14s}.trust-card:nth-child(4),.products .product:nth-child(4){--delay:.2s}.products .product:nth-child(5){--delay:.26s}.products .product:nth-child(6){--delay:.32s}.products .product:nth-child(7){--delay:.38s}.products .product:nth-child(8){--delay:.44s}
+@media(max-width:980px){.header{grid-template-columns:auto 1fr auto;height:74px}.nav{display:none}.logo{font-size:34px;justify-self:start}.actions span:not(.cart){display:none}.hero{height:auto;min-height:0}.slide{position:relative;display:none;grid-template-columns:1fr;min-height:0}.slide.active{display:grid}.slide-img{height:60vh;min-height:430px;order:1}.hero-copy{order:2;background:#080808;padding:34px 24px 86px;max-width:none}.slide::after{background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.28) 70%,rgba(0,0,0,.65));height:60vh}.hero h1{font-size:76px}.hero p{font-size:16px}.hero-controls{top:30vh;padding:0 14px}.arrow{width:46px;height:46px;font-size:30px}.hero-dots{left:24px;bottom:32px}.trust,.products{grid-template-columns:repeat(2,1fr)}.collections{grid-template-columns:1fr 1fr}.collection.tall{grid-column:span 2;min-height:520px}.banner-inner,.lookbook,.news-box,.footer-inner{grid-template-columns:1fr}.form{justify-self:start}}
+@media(max-width:620px){.topbar{height:30px;font-size:9px;padding:0 12px;text-align:center}.header{padding:0 16px}.logo{font-size:28px;letter-spacing:.12em}.hero h1{font-size:62px}.hero-copy{padding:28px 18px 80px}.slide-img{height:54vh;min-height:360px}.trust{grid-template-columns:1fr;padding:20px 16px}.section{padding:36px 16px}.section-head{display:block}.section-head p{margin-top:10px}.collections,.products{grid-template-columns:1fr}.collection,.collection.tall{grid-column:auto;min-height:420px}.product-img{height:360px}.banner{padding:0 16px}.banner-inner{min-height:auto}.banner-copy{padding:34px 22px}.banner-img{min-height:360px}.look{min-height:360px}.look-info{left:22px;right:22px;bottom:24px}.look-info h3{font-size:48px}.news-box{padding:34px 22px;gap:24px}.form{height:auto;display:grid;grid-template-columns:1fr}.form input{height:54px}.form button{height:52px}.footer-inner{gap:26px}}
+</style>
+</head>
+<body>
+<div class="topbar">Free shipping above ₹1499 &nbsp; | &nbsp; Easy returns & exchanges</div>
+<header class="header">
+  <nav class="nav"><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#drop">New Drop</a><a href="#lookbook">Lookbook</a></nav>
+  <a class="logo" href="#">AUXOM</a>
+  <div class="actions"><span>&#8981;</span><span>&#9825;</span><span class="cart">&#128722;</span></div>
+</header>
+
+<main>
+<section class="hero" aria-label="AUXOM hero slider">
+  <article class="slide active">
+    <div class="hero-copy"><div class="kicker">New Drop</div><h1>Summer<br>Essentials</h1><p>Timeless style. Made to move. Premium everyday menswear with a clean modern edge.</p><a class="btn yellow" href="#shop">Shop Now</a></div>
+    <div class="slide-img"><img src="images/summer_essentials_in_a_modern_setting.png" alt="AUXOM summer essentials black tee"></div>
+  </article>
+  <article class="slide">
+    <div class="hero-copy"><div class="kicker">Core Collection</div><h1>Clean Fits<br>All Day</h1><p>Breathable tees, relaxed bottoms, and sharp silhouettes built for warm city days.</p><a class="btn yellow" href="#collections">Explore Collection</a></div>
+    <div class="slide-img"><img src="images/contemplative_style_by_the_reflective_pool.png" alt="AUXOM beige oversized back print tee"></div>
+  </article>
+  <article class="slide">
+    <div class="hero-copy"><div class="kicker">Color Edit</div><h1>Uncompromised<br>Style</h1><p>Soft summer shades with AUXOM's signature minimal identity and premium finish.</p><a class="btn yellow" href="#drop">View Drop</a></div>
+    <div class="slide-img"><img src="images/uncompromised_style_in_modern_luxury.png" alt="AUXOM lavender tee campaign"></div>
+  </article>
+  <div class="hero-controls"><button class="arrow prev" aria-label="Previous slide">&#8249;</button><button class="arrow next" aria-label="Next slide">&#8250;</button></div>
+  <div class="hero-dots"><button class="hero-dot active" data-slide="0"></button><button class="hero-dot" data-slide="1"></button><button class="hero-dot" data-slide="2"></button></div>
+</section>
+
+<section class="trust" data-reveal="up">
+  <div class="trust-card"><div class="trust-ico">✦</div><div><strong>Premium Fabric</strong><span>Soft cotton essentials</span></div></div>
+  <div class="trust-card"><div class="trust-ico">↻</div><div><strong>Easy Returns</strong><span>14 days exchange support</span></div></div>
+  <div class="trust-card"><div class="trust-ico">▣</div><div><strong>Secure Checkout</strong><span>Fast and safe payment</span></div></div>
+  <div class="trust-card"><div class="trust-ico">→</div><div><strong>Fast Delivery</strong><span>Quick dispatch on orders</span></div></div>
+</section>
+
+<section class="section" id="collections">
+  <div class="section-head" data-reveal="up"><h2 class="title">Top Collections</h2><p>Better aligned, premium image sections with clear product categories and no duplicated text over the artwork.</p></div>
+  <div class="collections">
+    <a class="collection tall" data-reveal="left"><img src="images/modern_man_in_minimalist_architectural_space.png" alt="AUXOM oversized tee collection"><div class="collection-info"><h3>Oversized Tees</h3><p>Relaxed fit. Strong presence. Built for daily wear.</p><span class="btn white">Shop Tees</span></div></a>
+    <a class="collection" data-reveal="up"><img src="images/minimalist_reflection_and_urban_style.png" alt="AUXOM hoodies collection"><div class="collection-info"><h3>Hoodies</h3><p>Clean comfort for all-day movement.</p></div></a>
+    <a class="collection" data-reveal="right"><img src="images/modern_urban_fashion_portrait_in_daylight.png" alt="AUXOM shirts collection"><div class="collection-info"><h3>Urban Fit</h3><p>Sharp layering and warm neutral tones.</p></div></a>
+  </div>
+</section>
+
+<section class="banner" id="drop">
+  <div class="banner-inner">
+    <div class="banner-copy" data-reveal="left"><div class="kicker">Summer 24</div><h2>Built for sun,<br>street & motion.</h2><p>A more premium e-commerce flow with clean spacing, strong image crops, and proper mobile behavior.</p><a class="btn yellow" href="#shop">Shop New Drop</a></div>
+    <div class="banner-img" data-reveal="right"><img src="images/minimalist_fashion_in_architectural_space.png" alt="AUXOM summer essentials campaign"></div>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <div class="section-head" data-reveal="up"><h2 class="title">Featured Products</h2><p>Proper card alignment, balanced product images, clean typography, and stronger pricing layout.</p></div>
+  <div class="products">
+    <article class="product" data-reveal="up"><div class="product-img contain"><span class="heart">♡</span><img src="images/minimalist_black_t_shirt_with_logo.png" alt="AUXOM Classic Black Tee"></div><div class="product-body"><h3>AUXOM Classic Black Tee</h3><div class="meta">Black / Logo / Cotton</div><div class="row"><span class="price">₹899</span><a>View</a></div></div></article>
+    <article class="product" data-reveal="up"><div class="product-img contain"><span class="heart">♡</span><img src="images/minimalist_white_tee_with_bold_logo.png" alt="AUXOM Minimal White Tee"></div><div class="product-body"><h3>AUXOM Minimal White Tee</h3><div class="meta">White / Premium / Oversized</div><div class="row"><span class="price">₹899</span><a>View</a></div></div></article>
+    <article class="product" data-reveal="up"><div class="product-img contain"><span class="heart">♡</span><img src="images/bold_black_t_shirt_with_vintage_logo.png" alt="AUXOM Graphic Tee"></div><div class="product-body"><h3>AUXOM Graphic Tee</h3><div class="meta">Black / Graphic / Drop</div><div class="row"><span class="price">₹999</span><a>View</a></div></div></article>
+    <article class="product" data-reveal="up"><div class="product-img contain"><span class="heart">♡</span><img src="images/minimalist_white_t_shirt_mockup_with_text.png" alt="AUXOM Club Tee"></div><div class="product-body"><h3>AUXOM Club Tee</h3><div class="meta">Off White / Club / Clean</div><div class="row"><span class="price">₹999</span><a>View</a></div></div></article>
+    <article class="product" data-reveal="up"><div class="product-img"><span class="heart">♡</span><img src="images/minimalist_fashion_with_casual_confidence.png" alt="AUXOM Lavender Tee"></div><div class="product-body"><h3>AUXOM Lavender Tee</h3><div class="meta">Lavender / Summer / Slim</div><div class="row"><span class="price">₹1,099</span><a>View</a></div></div></article>
+    <article class="product" data-reveal="up"><div class="product-img"><span class="heart">♡</span><img src="images/contemplative_style_by_the_reflective_pool.png" alt="AUXOM Core Back Tee"></div><div class="product-body"><h3>AUXOM Core Back Tee</h3><div class="meta">Beige / Back Print / Premium</div><div class="row"><span class="price">₹1,099</span><a>View</a></div></div></article>
+    <article class="product" data-reveal="up"><div class="product-img"><span class="heart">♡</span><img src="images/casual_luxury_accessories_flat_lay_composition.png" alt="AUXOM Cap and Accessories"></div><div class="product-body"><h3>AUXOM Cap & Accessories</h3><div class="meta">Cap / Wallet / Watch</div><div class="row"><span class="price">₹599</span><a>View</a></div></div></article>
+    <article class="product" data-reveal="up"><div class="product-img"><span class="heart">♡</span><img src="images/contemplative_style_under_the_sun.png" alt="AUXOM Black Summer Tee"></div><div class="product-body"><h3>AUXOM Summer Black Tee</h3><div class="meta">Black / Summer / Premium</div><div class="row"><span class="price">₹1,199</span><a>View</a></div></div></article>
+  </div>
+</section>
+
+<section class="section" id="lookbook">
+  <div class="lookbook">
+    <div class="look" data-reveal="left"><img src="images/golden_hour_style_portrait_in_urban_setting.png" alt="AUXOM warm neutral outfit"><div class="look-info"><h3>Urban Neutral</h3><p>Warm shades, black layering, and premium casual styling.</p><a class="btn yellow">View Look</a></div></div>
+    <div class="look" data-reveal="right"><img src="images/casual_luxury_accessories_flat_lay_composition.png" alt="AUXOM accessories flat lay"><div class="look-info"><h3>Accessories</h3><p>Caps, watches, wallets, and small details that complete the look.</p><a class="btn yellow">Shop Accessories</a></div></div>
+  </div>
+</section>
+
+<section class="newsletter" data-reveal="zoom">
+  <div class="news-box">
+    <h2>Get the next<br>drop first.</h2>
+    <form class="form" onsubmit="event.preventDefault()"><input type="email" placeholder="Enter your email"><button>Join</button></form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div><div class="footer-logo">AUXOM</div><p>Premium men's fashion concept homepage with colorful lifestyle imagery, aligned product cards, and a client-ready layout.</p></div>
+    <div><h4>Shop</h4><a>New Arrivals</a><a>Oversized Tees</a><a>Hoodies</a><a>Accessories</a></div>
+    <div><h4>Support</h4><a>Shipping</a><a>Returns</a><a>Size Guide</a><a>Contact</a></div>
+    <div><h4>Brand</h4><a>Lookbook</a><a>About AUXOM</a><a>Instagram</a><a>Wholesale</a></div>
+  </div>
+  <div class="copy"><span>&copy; 2026 AUXOM. Demo homepage.</span><span>Single-file embedded version</span></div>
+</footer>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const dots=[...document.querySelectorAll('.hero-dot')];
+const reveals=[...document.querySelectorAll('[data-reveal]')];
+const header=document.querySelector('.header');
+let current=0,timer;
+function show(i){current=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle('active',n===current));dots.forEach((d,n)=>d.classList.toggle('active',n===current));clearInterval(timer);timer=setInterval(()=>show(current+1),5200)}
+document.querySelector('.next').onclick=()=>show(current+1);
+document.querySelector('.prev').onclick=()=>show(current-1);
+dots.forEach(d=>d.onclick=()=>show(+d.dataset.slide));
+timer=setInterval(()=>show(current+1),5200);
+window.addEventListener('load',()=>document.body.classList.add('ready'));
+function syncHeader(){header.classList.toggle('scrolled',window.scrollY>16)}
+syncHeader();
+window.addEventListener('scroll',syncHeader,{passive:true});
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.16,rootMargin:'0px 0px -40px 0px'});
+reveals.forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
+
